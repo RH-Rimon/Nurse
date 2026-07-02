@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Nursing Services — Sheba Pabo</title>
+    <meta name="description" content="Find verified home nurses near you in Bangladesh. Book in-home nursing care with Sheba Pabo.">
+    <meta name="theme-color" content="#4F46E5">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        body { background: #F4F6FF; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #4F46E5; border-radius: 10px; }
+
+        /* Hero gradient */
+        .hero-bg {
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #4338CA 100%);
+        }
+
+        /* Search bar */
+        .search-wrap {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(79,70,229,0.18);
+        }
+
+        /* Nurse card */
+        .nurse-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(79,70,229,0.08);
+            transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+            border: 1.5px solid transparent;
+            overflow: hidden;
+        }
+        .nurse-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(79,70,229,0.18);
+            border-color: #4F46E5;
+        }
+
+        /* Availability badge */
+        .badge-available {
+            background: #DCFCE7;
+            color: #166534;
+        }
+        .badge-busy {
+            background: #FEF9C3;
+            color: #854D0E;
+        }
+        .badge-offline {
+            background: #F3F4F6;
+            color: #6B7280;
+        }
+
+        /* Stars */
+        .star-filled { color: #FBBF24; }
+        .star-empty { color: #D1D5DB; }
+
+        /* Skill tag */
+        .skill-tag {
+            background: #EEF2FF;
+            color: #4338CA;
+            font-size: 0.68rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 99px;
+            letter-spacing: 0.02em;
+        }
+
+        /* CTA buttons */
+        .btn-call {
+            background: linear-gradient(135deg, #4F46E5, #7C3AED);
+            color: white;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.82rem;
+            padding: 10px 0;
+            transition: all 0.2s;
+            width: 100%;
+            text-align: center;
+            display: block;
+        }
+        .btn-call:hover { opacity: 0.88; transform: scale(1.02); }
+        .btn-book {
+            background: #EEF2FF;
+            color: #4F46E5;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.82rem;
+            padding: 10px 0;
+            transition: all 0.2s;
+            width: 100%;
+            text-align: center;
+            display: block;
+        }
+        .btn-book:hover { background: #4F46E5; color: white; transform: scale(1.02); }
+
+        /* Filter pills */
+        .filter-pill {
+            background: white;
+            border: 1.5px solid #E5E7EB;
+            border-radius: 99px;
+            padding: 6px 16px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #4B5563;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .filter-pill:hover, .filter-pill.active {
+            background: #4F46E5;
+            border-color: #4F46E5;
+            color: white;
+        }
+
+        /* Avatar ring */
+        .avatar-ring {
+            border: 3px solid #4F46E5;
+            padding: 2px;
+            border-radius: 50%;
+        }
+
+        /* Pulse online dot */
+        .dot-online {
+            width: 11px; height: 11px;
+            background: #22C55E;
+            border-radius: 50%;
+            border: 2px solid white;
+            position: absolute;
+            bottom: 4px; right: 4px;
+            animation: pulse-dot 2s infinite;
+        }
+        .dot-busy {
+            width: 11px; height: 11px;
+            background: #FBBF24;
+            border-radius: 50%;
+            border: 2px solid white;
+            position: absolute;
+            bottom: 4px; right: 4px;
+        }
+        @keyframes pulse-dot {
+            0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
+            70% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+            100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+        }
+
+        /* Card entrance */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nurse-card { animation: fadeUp 0.5s ease both; }
+        .nurse-card:nth-child(1) { animation-delay: 0.05s; }
+        .nurse-card:nth-child(2) { animation-delay: 0.1s; }
+        .nurse-card:nth-child(3) { animation-delay: 0.15s; }
+        .nurse-card:nth-child(4) { animation-delay: 0.2s; }
+        .nurse-card:nth-child(5) { animation-delay: 0.25s; }
+        .nurse-card:nth-child(6) { animation-delay: 0.3s; }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed; inset: 0;
+            background: rgba(17,24,39,0.55);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal-box {
+            background: white;
+            border-radius: 24px;
+            max-width: 440px;
+            width: 92%;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+            animation: fadeUp 0.3s ease;
+        }
+
+        /* Sidebar sticky */
+        .sidebar-sticky { position: sticky; top: 88px; }
+
+        /* Stat chips */
+        .stat-chip {
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            padding: 10px 18px;
+            text-align: center;
+            backdrop-filter: blur(6px);
+        }
+
+        /* Nav */
+        .nav-link { transition: color 0.2s; }
+
+        /* No results */
+        .no-results { display: none; }
+        .no-results.show { display: flex; }
+    </style>
+</head>
+<body class="text-gray-800">
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="sticky top-0 z-50 bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center gap-2">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+                    <i class="fas fa-heart-pulse text-white text-sm"></i>
+                </div>
+                <span class="text-xl font-bold text-gray-900 tracking-tight">Sheba<span class="text-[#4F46E5]">Pabo</span></span>
+            </div>
+            <div class="hidden md:flex items-center space-x-7 text-sm font-medium">
+                <a href="#" class="nav-link text-gray-500 hover:text-[#4F46E5]">Home</a>
+                <a href="#" class="nav-link text-[#4F46E5] font-semibold">Nurses</a>
+                <a href="#" class="nav-link text-gray-500 hover:text-[#4F46E5]">Doctors</a>
+                <a href="#" class="nav-link text-gray-500 hover:text-[#4F46E5]">Services</a>
+            </div>
+            <a href="tel:+8809611782837" class="hidden md:flex items-center gap-2 bg-[#4F46E5] text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-indigo-700 transition">
+                <i class="fas fa-phone text-xs"></i> Emergency
+            </a>
+            <button class="md:hidden text-gray-600 text-xl" onclick="document.getElementById('mob-menu').classList.toggle('hidden')">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div id="mob-menu" class="hidden md:hidden pb-4 space-y-2 text-sm font-medium">
+            <a href="#" class="block py-2 text-gray-600">Home</a>
+            <a href="#" class="block py-2 text-[#4F46E5] font-semibold">Nurses</a>
+            <a href="#" class="block py-2 text-gray-600">Doctors</a>
+            <a href="#" class="block py-2 text-gray-600">Services</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero-bg py-14 px-4">
+    <div class="max-w-4xl mx-auto text-center text-white">
+        <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm text-white text-xs font-semibold px-4 py-1.5 rounded-full mb-5">
+            <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+            Verified Nurses Available Now
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold mb-4 leading-tight">
+            Find a Home Nurse<br class="hidden sm:block"> Near You
+        </h1>
+        <p class="text-indigo-200 text-sm sm:text-base mb-10 max-w-xl mx-auto">
+            Trained, background-verified nurses for post-surgery care, elderly care, and daily medical assistance — at your doorstep across Bangladesh.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="search-wrap p-2 flex flex-col sm:flex-row gap-2 max-w-2xl mx-auto">
+            <div class="flex items-center gap-3 flex-1 px-4 py-2">
+                <i class="fas fa-map-marker-alt text-[#4F46E5]"></i>
+                <input id="location-input" type="text" placeholder="Your area — e.g. Mirpur, Dhaka"
+                    class="flex-1 text-gray-800 text-sm outline-none font-medium placeholder-gray-400"
+                    oninput="filterNurses()">
+            </div>
+            <div class="w-px bg-gray-200 hidden sm:block self-stretch my-1"></div>
+            <div class="flex items-center gap-3 flex-1 px-4 py-2">
+                <i class="fas fa-search text-[#4F46E5]"></i>
+                <input id="search-input" type="text" placeholder="Search by name or specialty…"
+                    class="flex-1 text-gray-800 text-sm outline-none font-medium placeholder-gray-400"
+                    oninput="filterNurses()">
+            </div>
+            <button onclick="filterNurses()" class="bg-[#4F46E5] text-white font-semibold text-sm px-6 py-3 rounded-xl hover:bg-indigo-700 transition whitespace-nowrap">
+                Find Nurses
+            </button>
+        </div>
+
+        <!-- Stats -->
+        <div class="flex flex-wrap justify-center gap-4 mt-10">
+            <div class="stat-chip">
+                <div class="text-2xl font-extrabold">180+</div>
+                <div class="text-xs text-indigo-200 mt-0.5">Verified Nurses</div>
+            </div>
+            <div class="stat-chip">
+                <div class="text-2xl font-extrabold">12</div>
+                <div class="text-xs text-indigo-200 mt-0.5">Cities Covered</div>
+            </div>
+            <div class="stat-chip">
+                <div class="text-2xl font-extrabold">4.8★</div>
+                <div class="text-xs text-indigo-200 mt-0.5">Avg. Rating</div>
+            </div>
+            <div class="stat-chip">
+                <div class="text-2xl font-extrabold">30 min</div>
+                <div class="text-xs text-indigo-200 mt-0.5">Avg. Response</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== MAIN CONTENT ===================== -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col lg:flex-row gap-8">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="lg:w-72 flex-shrink-0">
+            <div class="sidebar-sticky bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+                <h3 class="font-bold text-gray-900 mb-4 text-sm uppercase tracking-widest text-[#4F46E5]">Filter Nurses</h3>
+
+                <!-- Availability -->
+                <div class="mb-5">
+                    <p class="text-xs font-semibold text-gray-500 mb-2 uppercase tracking-wider">Availability</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-2 cursor-pointer text-sm text-gray-700">
+                            <input type="checkbox" class="filter-check accent-indigo-600" value="Available" onchange="filterNurses()" checked>
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-500 inline-block"></span> Available Now
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer text-sm text-gray-700">
+                            <input type="checkbox" class="filter-check accent-indigo-600" value="Busy" onchange="filterNurses()">
+                            <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 inline-block"></span> Busy
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer text-sm text-gray-700">
+                            <input type="checkbox" class="filter-check accent-indigo-600" value="Offline" onchange="filterNurses()">
+                            <span class="w-2.5 h-2.5 rounded-full bg-gray-400 inline-block"></span> Offline
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Specialty -->
+                <div class="mb-5">
+                    <p class="text-xs font-semibold text-gray-500 mb-2 uppercase tracking-wider">Specialty</p>
+                    <select id="specialty-filter" onchange="filterNurses()" class="w-full border border-gray-200 rounded-xl text-sm px-3 py-2.5 text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+                        <option value="">All Specialties</option>
+                        <option value="Post-Surgery">Post-Surgery Care</option>
+                        <option value="Elderly">Elderly Care</option>
+                        <option value="Pediatric">Pediatric Care</option>
+                        <option value="ICU">ICU Step-Down</option>
+                        <option value="Wound">Wound Care</option>
+                        <option value="Diabetic">Diabetic Care</option>
+                    </select>
+                </div>
+
+                <!-- Min Rating -->
+                <div class="mb-5">
+                    <p class="text-xs font-semibold text-gray-500 mb-2 uppercase tracking-wider">Minimum Rating</p>
+                    <div class="flex gap-2 flex-wrap">
+                        <button onclick="setRating(0)" id="r0" class="filter-pill active text-xs">Any</button>
+                        <button onclick="setRating(4)" id="r4" class="filter-pill text-xs">4★+</button>
+                        <button onclick="setRating(4.5)" id="r45" class="filter-pill text-xs">4.5★+</button>
+                    </div>
+                </div>
+
+                <!-- Sort -->
+                <div class="mb-5">
+                    <p class="text-xs font-semibold text-gray-500 mb-2 uppercase tracking-wider">Sort By</p>
+                    <select id="sort-filter" onchange="filterNurses()" class="w-full border border-gray-200 rounded-xl text-sm px-3 py-2.5 text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+                        <option value="rating">Highest Rated</option>
+                        <option value="experience">Most Experience</option>
+                        <option value="name">Name A–Z</option>
+                    </select>
+                </div>
+
+                <button onclick="resetFilters()" class="w-full border border-gray-200 text-gray-500 text-sm font-medium py-2.5 rounded-xl hover:bg-gray-50 transition">
+                    <i class="fas fa-rotate-left mr-1"></i> Reset Filters
+                </button>
+
+                <!-- Emergency CTA -->
+                <div class="mt-6 bg-gradient-to-br from-red-50 to-pink-50 border border-red-100 rounded-2xl p-4 text-center">
+                    <div class="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center mx-auto mb-2">
+                        <i class="fas fa-ambulance text-red-500"></i>
+                    </div>
+                    <p class="text-xs font-bold text-gray-800 mb-1">Emergency Nursing</p>
+                    <p class="text-xs text-gray-500 mb-3">Get a nurse at your door within 30 minutes</p>
+                    <a href="tel:+8809611782837" class="block bg-red-500 text-white text-xs font-bold py-2.5 rounded-xl hover:bg-red-600 transition">
+                        <i class="fas fa-phone-alt mr-1"></i> Call Now — Free
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ===== NURSE GRID ===== -->
+        <div class="flex-1 min-w-0">
+            <!-- Result count & filter pills -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <p class="text-sm text-gray-500 font-medium" id="result-count">Showing <span class="text-gray-900 font-bold" id="count-num">8</span> nurses near you</p>
+                <div class="flex gap-2 flex-wrap" id="quick-pills">
+                    <button onclick="quickFilter('')" class="filter-pill active text-xs">All</button>
+                    <button onclick="quickFilter('Post-Surgery')" class="filter-pill text-xs">Post-Surgery</button>
+                    <button onclick="quickFilter('Elderly')" class="filter-pill text-xs">Elderly</button>
+                    <button onclick="quickFilter('Pediatric')" class="filter-pill text-xs">Pediatric</button>
+                    <button onclick="quickFilter('ICU')" class="filter-pill text-xs">ICU</button>
+                </div>
+            </div>
+
+            <!-- No results -->
+            <div id="no-results" class="no-results flex-col items-center justify-center py-20 text-center">
+                <div class="w-20 h-20 bg-indigo-50 rounded-full flex items-center justify-center mb-4">
+                    <i class="fas fa-search text-indigo-300 text-3xl"></i>
+                </div>
+                <p class="text-gray-500 font-medium">No nurses found matching your search.</p>
+                <button onclick="resetFilters()" class="mt-4 text-[#4F46E5] font-semibold text-sm hover:underline">Clear filters</button>
+            </div>
+
+            <!-- Cards Grid -->
+            <div id="nurse-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                <!-- Cards are injected by JS -->
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- ===================== CONTACT MODAL ===================== -->
+<div id="contact-modal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-box p-0 overflow-hidden">
+        <!-- Header -->
+        <div class="hero-bg p-6 relative">
+            <button onclick="document.getElementById('contact-modal').classList.remove('open')" class="absolute top-4 right-4 text-white/70 hover:text-white text-lg">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="flex items-center gap-4">
+                <div class="relative w-16 h-16 flex-shrink-0">
+                    <img id="modal-avatar" src="" alt="" class="w-16 h-16 rounded-2xl object-cover border-2 border-white/40">
+                </div>
+                <div class="text-white">
+                    <p class="text-xs text-indigo-200 font-medium mb-0.5">Home Nurse</p>
+                    <h3 id="modal-name" class="text-xl font-bold"></h3>
+                    <p id="modal-specialty" class="text-indigo-200 text-sm"></p>
+                </div>
+            </div>
+        </div>
+        <!-- Body -->
+        <div class="p-6">
+            <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider mb-3">Choose how to contact</p>
+            <div class="space-y-3">
+                <a id="modal-call" href="#" class="flex items-center gap-4 bg-indigo-50 hover:bg-indigo-100 rounded-2xl px-4 py-3.5 transition">
+                    <div class="w-10 h-10 bg-[#4F46E5] rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-phone text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-gray-800 text-sm">Call Directly</p>
+                        <p class="text-xs text-gray-500">Instant voice call</p>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400 ml-auto text-xs"></i>
+                </a>
+                <a id="modal-whatsapp" href="#" target="_blank" class="flex items-center gap-4 bg-green-50 hover:bg-green-100 rounded-2xl px-4 py-3.5 transition">
+                    <div class="w-10 h-10 bg-green-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fab fa-whatsapp text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-gray-800 text-sm">WhatsApp</p>
+                        <p class="text-xs text-gray-500">Chat or voice/video</p>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400 ml-auto text-xs"></i>
+                </a>
+                <button onclick="showBooking()" class="flex items-center gap-4 w-full bg-purple-50 hover:bg-purple-100 rounded-2xl px-4 py-3.5 transition">
+                    <div class="w-10 h-10 bg-purple-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-calendar-check text-white text-sm"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="font-semibold text-gray-800 text-sm">Book Appointment</p>
+                        <p class="text-xs text-gray-500">Schedule for later</p>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400 ml-auto text-xs"></i>
+                </button>
+            </div>
+            <!-- Booking mini-form (hidden by default) -->
+            <div id="booking-form" class="hidden mt-4 bg-gray-50 rounded-2xl p-4">
+                <p class="text-xs font-bold text-gray-700 mb-3">Schedule Visit</p>
+                <input type="date" id="book-date" class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm mb-2 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+                <input type="time" id="book-time" class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm mb-2 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+                <textarea placeholder="Describe the care needed…" class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm mb-3 h-16 resize-none focus:outline-none focus:ring-2 focus:ring-indigo-300"></textarea>
+                <button onclick="confirmBooking()" class="w-full bg-[#4F46E5] text-white text-sm font-bold py-3 rounded-xl hover:bg-indigo-700 transition">
+                    <i class="fas fa-check mr-1"></i> Confirm Booking
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== SUCCESS TOAST ===================== -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[200] bg-gray-900 text-white text-sm font-semibold px-6 py-3 rounded-2xl shadow-xl transition-all duration-300 opacity-0 pointer-events-none">
+    <i class="fas fa-check-circle text-green-400 mr-2"></i>
+    <span id="toast-msg"></span>
+</div>
+
+<!-- Floating help -->
+<button class="fixed bottom-6 right-6 bg-[#4F46E5] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform z-40 flex items-center justify-center" onclick="showToast('Use the search bar or call +8809611782837 for help!')">
+    <i class="fas fa-comment-medical text-lg"></i>
+</button>
+
+<footer class="bg-gray-800 text-white py-10 mt-12">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+            <h3 class="text-lg font-bold mb-3">ShebaPane</h3>
+            <p class="text-gray-400 text-sm">All types of healthcare services in one place — Bangladesh's trusted home care platform.</p>
+        </div>
+        <div>
+            <h4 class="font-semibold mb-3 text-sm uppercase tracking-wider text-gray-300">Contact</h4>
+            <ul class="space-y-2 text-sm text-gray-400">
+                <li><i class="fas fa-phone mr-2 text-indigo-400"></i> +8809611782837</li>
+                <li><i class="fas fa-envelope mr-2 text-indigo-400"></i> info@shebapabo.com</li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-semibold mb-3 text-sm uppercase tracking-wider text-gray-300">Follow Us</h4>
+            <div class="flex space-x-3">
+                <a href="https://www.facebook.com/shebapabo" target="_blank" class="w-9 h-9 bg-gray-700 rounded-xl flex items-center justify-center text-gray-300 hover:bg-indigo-600 hover:text-white transition"><i class="fab fa-facebook-f text-sm"></i></a>
+                <a href="#" class="w-9 h-9 bg-gray-700 rounded-xl flex items-center justify-center text-gray-300 hover:bg-green-600 hover:text-white transition"><i class="fab fa-whatsapp text-sm"></i></a>
+                <a href="https://www.linkedin.com/company/shebapabo" target="_blank" class="w-9 h-9 bg-gray-700 rounded-xl flex items-center justify-center text-gray-300 hover:bg-blue-600 hover:text-white transition"><i class="fab fa-linkedin-in text-sm"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-500 text-xs">
+        &copy; 2025 Sheba Pabo. All rights reserved.
+    </div>
+</footer>
+
+<!-- ===================== SCRIPT ===================== -->
+<script>
+// Nurse data
+const nurses = [
+    {
+        id: 1,
+        name: "Fatema Begum",
+        specialty: "Post-Surgery Care",
+        location: "Mirpur, Dhaka",
+        experience: 7,
+        rating: 4.9,
+        reviews: 134,
+        status: "Available",
+        phone: "+8801700000001",
+        skills: ["Wound Dressing", "IV Therapy", "Vitals Monitoring"],
+        fee: "৳800/day",
+        avatar: "https://api.dicebear.com/7.x/personas/svg?seed=Fatema&backgroundColor=b6e3f4",
+        badge: "Top Rated"
+    },
+    {
+        id: 2,
+        name: "Rina Akter",
+        specialty: "Elderly Care",
+        location: "Gulshan, Dhaka",
+        experience: 5,
+        rating: 4.8,
+        reviews: 98,
+        status: "Available",
+        phone: "+8801700000002",
+        skills: ["Elder Support", "Physiotherapy Assist", "Medication"],
+        fee: "৳700/day",
+        avatar: "https://api.dicebear.com/7.x/personas/svg?seed=Rina&backgroundColor=ffdfbf",
+        badge: null
+    },
+    {
+        id: 3,
+        name: "Sumaiya Islam",
+        specialty: "Pediatric Care",
+        location: "Dhanmondi, Dhaka",
+        experience: 4,
+        rating: 4.7,
+        reviews: 61,
+        status: "Busy",
+        phone: "+8801700000003",
+        skills: ["Child Nursing", "Vaccination", "Newborn Care"],
+        fee: "৳750/day",
+        avatar: "https://api.dicebear.com/7.x/personas/svg?seed=Sumaiya&backgroundColor=c0aede",
+        badge: "Pediatric Expert"
+    },
+    {
+        id: 4,
+        name: "Nasrin Sultana",
+        specialty: "ICU Step-Down",
+        location: "Uttara, Dhaka",
+        experience: 9,
+        rating: 5.0,
+        reviews: 209,
+        status: "Available",
+        phone: "+8801700000004",
+        skills: ["ICU Care", "Ventilator Assist", "Critical Monitoring"],
+        fee: "৳1200/day",
+        avatar: "https://api.dicebear.com/7.x/personas/svg?seed=Nasrin&backgroundColor=d1d4f9",
+        badge: "ICU Specialist"
+    },
+    {
+        id: 5,
+        name: "Taslima Khanam",
+        specialty: "Wound Care",
+        location: "Chittagong City",
+        experience: 6,
+        rating: 4.6,
+        reviews: 77,
+        status: "Available",
+        phone: "+8801700000005",
+        skills: ["Wound Dressing", "Stitch Removal", "Burn Care"],
+        fee: "৳650/day",
+        avatar: "https://api.dicebear.com/7.x/personas/svg?seed=Taslima&backgroundColor=ffd5dc",
+        badge: null
+    },
+    {
+        id: 6,
+        name: "Hosneara Begum",
+        specialty: "Diabetic Care",
+        location: "Sylhet",
+        experience: 8,
+        rating: 4.8,
+        reviews: 112,
+        status: "Offline",
+        phone: "+8801700000006",
+        skills: ["Insulin Injection", "Blood Sugar Monitoring", "Diet Guidance"],
+        fee: "৳720/day",
+        avatar: "https://api.dicebear.com/7.x/personas/svg?seed=Hosneara&backgroundColor=b6e3f4",
+        badge: null
+    },
+    {
+        id: 7,
+        name: "Shirina Parvin",
+        specialty: "Post-Surgery Care",
+        location: "Rajshahi",
+        experience: 3,
+        rating: 4.5,
+        reviews: 34,
+        status: "Available",
+        phone: "+8801700000007",
+        skills: ["Post-Op Monitoring", "IV Therapy", "Pain Management"],
+        fee: "৳600/day",
+        avatar: "https://api.dicebear.com/7.x/personas/svg?seed=Shirina&backgroundColor=ffdfbf",
+        badge: null
+    },
+    {
+        id: 8,
+        name: "Moriom Akter",
+        specialty: "Elderly Care",
+        location: "Khulna",
+        experience: 11,
+        rating: 4.9,
+        reviews: 188,
+        status: "Busy",
+        phone: "+8801700000008",
+        skills: ["Elder Support", "Dementia Care", "Mobility Assist"],
+        fee: "৳850/day",
+        avatar: "https://api.dicebear.com/7.x/personas/svg?seed=Moriom&backgroundColor=c0aede",
+        badge: "Senior Specialist"
+    }
+];
+
+// State
+let minRating = 0;
+let currentNurse = null;
+
+function stars(rating) {
+    let html = '';
+    for (let i = 1; i <= 5; i++) {
+        if (rating >= i) html += `<i class="fas fa-star star-filled text-xs"></i>`;
+        else if (rating >= i - 0.5) html += `<i class="fas fa-star-half-alt star-filled text-xs"></i>`;
+        else html += `<i class="far fa-star star-empty text-xs"></i>`;
+    }
+    return html;
+}
+
+function statusBadge(status) {
+    const map = {
+        Available: { cls: 'badge-available', icon: 'circle', dot: 'bg-green-500' },
+        Busy: { cls: 'badge-busy', icon: 'clock', dot: 'bg-yellow-400' },
+        Offline: { cls: 'badge-offline', icon: 'circle', dot: 'bg-gray-400' }
+    };
+    const s = map[status];
+    return `<span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full ${s.cls}">
+        <span class="w-1.5 h-1.5 rounded-full ${s.dot} inline-block"></span>${status}
+    </span>`;
+}
+
+function renderCard(n) {
+    const dotHTML = n.status === 'Available'
+        ? `<div class="dot-online"></div>`
+        : n.status === 'Busy'
+        ? `<div class="dot-busy"></div>`
+        : '';
+
+    const badgeHTML = n.badge
+        ? `<div class="absolute top-3 left-3 bg-[#4F46E5] text-white text-[10px] font-bold px-2.5 py-1 rounded-full z-10">${n.badge}</div>`
+        : '';
+
+    return `
+    <div class="nurse-card relative" data-status="${n.status}" data-specialty="${n.specialty}" data-name="${n.name}" data-rating="${n.rating}" data-experience="${n.experience}" data-location="${n.location}">
+        ${badgeHTML}
+        <!-- Card Top -->
+        <div class="bg-gradient-to-br from-indigo-50 to-purple-50 p-5 pb-0">
+            <div class="flex justify-between items-start mb-3">
+                ${statusBadge(n.status)}
+                <span class="text-xs font-bold text-indigo-600 bg-white rounded-full px-2.5 py-1 shadow-sm">${n.fee}</span>
+            </div>
+            <div class="flex flex-col items-center pb-4">
+                <div class="relative mb-3">
+                    <div class="avatar-ring">
+                        <img src="${n.avatar}" alt="${n.name}" class="w-20 h-20 rounded-full object-cover bg-white">
+                    </div>
+                    ${dotHTML}
+                </div>
+                <h3 class="text-base font-bold text-gray-900 text-center">${n.name}</h3>
+                <p class="text-xs text-indigo-500 font-semibold mt-0.5">${n.specialty}</p>
+                <div class="flex items-center gap-1 mt-1.5">
+                    ${stars(n.rating)}
+                    <span class="text-xs font-bold text-gray-700 ml-1">${n.rating}</span>
+                    <span class="text-xs text-gray-400">(${n.reviews})</span>
+                </div>
+            </div>
+        </div>
+        <!-- Card Body -->
+        <div class="p-4">
+            <div class="flex items-center gap-2 text-xs text-gray-500 mb-1">
+                <i class="fas fa-map-marker-alt text-indigo-400 w-3.5"></i>
+                <span>${n.location}</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
+                <i class="fas fa-briefcase-medical text-indigo-400 w-3.5"></i>
+                <span>${n.experience} years experience</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+                ${n.skills.map(s => `<span class="skill-tag">${s}</span>`).join('')}
+            </div>
+            <div class="flex gap-2">
+                <button onclick="openModal(${n.id}, 'call')" class="btn-call">
+                    <i class="fas fa-phone text-xs mr-1.5"></i>Call
+                </button>
+                <button onclick="openModal(${n.id}, 'book')" class="btn-book">
+                    <i class="fas fa-calendar-check text-xs mr-1.5"></i>Book
+                </button>
+            </div>
+        </div>
+    </div>`;
+}
+
+function renderGrid(list) {
+    const grid = document.getElementById('nurse-grid');
+    const noRes = document.getElementById('no-results');
+    grid.innerHTML = list.map(renderCard).join('');
+    document.getElementById('count-num').textContent = list.length;
+    if (list.length === 0) {
+        noRes.classList.add('show');
+    } else {
+        noRes.classList.remove('show');
+    }
+}
+
+function filterNurses() {
+    const search = document.getElementById('search-input').value.toLowerCase();
+    const location = document.getElementById('location-input').value.toLowerCase();
+    const specialty = document.getElementById('specialty-filter').value;
+    const sort = document.getElementById('sort-filter').value;
+    const checkedStatuses = [...document.querySelectorAll('.filter-check:checked')].map(c => c.value);
+
+    let filtered = nurses.filter(n => {
+        const matchSearch = !search || n.name.toLowerCase().includes(search) || n.specialty.toLowerCase().includes(search);
+        const matchLocation = !location || n.location.toLowerCase().includes(location);
+        const matchSpecialty = !specialty || n.specialty.includes(specialty);
+        const matchStatus = checkedStatuses.length === 0 || checkedStatuses.includes(n.status);
+        const matchRating = n.rating >= minRating;
+        return matchSearch && matchLocation && matchSpecialty && matchStatus && matchRating;
+    });
+
+    if (sort === 'rating') filtered.sort((a,b) => b.rating - a.rating);
+    else if (sort === 'experience') filtered.sort((a,b) => b.experience - a.experience);
+    else filtered.sort((a,b) => a.name.localeCompare(b.name));
+
+    renderGrid(filtered);
+}
+
+function setRating(val) {
+    minRating = val;
+    document.querySelectorAll('[id^="r"]').forEach(b => b.classList.remove('active'));
+    document.getElementById('r' + String(val).replace('.','') ).classList.add('active');
+    filterNurses();
+}
+
+function quickFilter(specialty) {
+    document.getElementById('specialty-filter').value = specialty;
+    document.querySelectorAll('#quick-pills .filter-pill').forEach(p => p.classList.remove('active'));
+    event.target.classList.add('active');
+    filterNurses();
+}
+
+function resetFilters() {
+    document.getElementById('search-input').value = '';
+    document.getElementById('location-input').value = '';
+    document.getElementById('specialty-filter').value = '';
+    document.getElementById('sort-filter').value = 'rating';
+    document.querySelectorAll('.filter-check').forEach(c => c.checked = true);
+    minRating = 0;
+    document.querySelectorAll('[id^="r"]').forEach(b => b.classList.remove('active'));
+    document.getElementById('r0').classList.add('active');
+    document.querySelectorAll('#quick-pills .filter-pill').forEach(p => p.classList.remove('active'));
+    document.querySelector('#quick-pills .filter-pill').classList.add('active');
+    renderGrid(nurses);
+}
+
+function openModal(id, mode) {
+    const n = nurses.find(x => x.id === id);
+    currentNurse = n;
+    document.getElementById('modal-name').textContent = n.name;
+    document.getElementById('modal-specialty').textContent = n.specialty + ' · ' + n.location;
+    document.getElementById('modal-avatar').src = n.avatar;
+    document.getElementById('modal-call').href = 'tel:' + n.phone;
+    document.getElementById('modal-whatsapp').href = 'https://wa.me/' + n.phone.replace('+','');
+    document.getElementById('booking-form').classList.add('hidden');
+
+    // Set today as min date
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('book-date').min = today;
+
+    document.getElementById('contact-modal').classList.add('open');
+    if (mode === 'book') showBooking();
+}
+
+function closeModal(e) {
+    if (e.target === document.getElementById('contact-modal')) {
+        document.getElementById('contact-modal').classList.remove('open');
+    }
+}
+
+function showBooking() {
+    document.getElementById('booking-form').classList.toggle('hidden');
+}
+
+function confirmBooking() {
+    const date = document.getElementById('book-date').value;
+    const time = document.getElementById('book-time').value;
+    if (!date || !time) { showToast('Please select a date and time.'); return; }
+    document.getElementById('contact-modal').classList.remove('open');
+    showToast(`Appointment booked with ${currentNurse.name} on ${date} at ${time}!`);
+}
+
+function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.style.opacity = '1';
+    t.style.pointerEvents = 'auto';
+    setTimeout(() => { t.style.opacity = '0'; t.style.pointerEvents = 'none'; }, 3500);
+}
+
+// Init
+renderGrid(nurses.slice().sort((a,b) => b.rating - a.rating));
+</script>
+</body>
+</html>
